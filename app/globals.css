@@ -1,0 +1,294 @@
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg: #f5f0e8;
+  --primary: #1a5f5f;
+  --accent: #d4a853;
+  --text: #2d2a26;
+  --card-bg: #fffdf8;
+  --shadow: rgba(45, 42, 38, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  font-family: 'Heebo', sans-serif;
+  direction: rtl;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  padding: 1rem 1.5rem;
+  text-align: center;
+  border-bottom: 2px solid transparent;
+  background-image: linear-gradient(var(--bg), var(--bg)),
+    linear-gradient(to right, var(--accent) 0%, transparent 30%, transparent 70%, var(--accent) 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+.header h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: 0.05em;
+}
+
+/* ── Hero ── */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 1rem 2rem;
+  gap: 1.5rem;
+}
+
+.counter-wrapper {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.progress-ring__track {
+  fill: none;
+  stroke: #e0d9cc;
+  stroke-width: 8;
+}
+
+.progress-ring__fill {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.counter-number {
+  font-size: 7rem;
+  font-weight: 900;
+  color: var(--primary);
+  line-height: 1;
+  z-index: 1;
+  transition: transform 0.2s;
+}
+
+.counter-number.pulse {
+  animation: pulse 0.3s ease;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.status-message {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text);
+  text-align: center;
+  min-height: 2rem;
+}
+
+.status-message .highlight {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+/* ── CTA Button ── */
+.cta-wrapper {
+  margin-top: 0.5rem;
+}
+
+.cta-button {
+  font-family: 'Heebo', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--primary);
+  border: none;
+  border-radius: 16px;
+  padding: 1rem 3rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+  box-shadow: 0 6px 24px rgba(26, 95, 95, 0.3);
+  letter-spacing: 0.03em;
+}
+
+.cta-button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 10px 32px rgba(26, 95, 95, 0.4);
+}
+
+.cta-button:active {
+  transform: scale(0.98);
+}
+
+.cta-button.registered {
+  background: #2a7a2a;
+  cursor: default;
+  box-shadow: 0 4px 16px rgba(42, 122, 42, 0.3);
+}
+
+.cta-button.registered:hover {
+  transform: none;
+  box-shadow: 0 4px 16px rgba(42, 122, 42, 0.3);
+}
+
+/* ── Next Prayer ── */
+.next-prayer {
+  margin-top: 1rem;
+  font-size: 1rem;
+  color: var(--primary);
+  opacity: 0.85;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  justify-content: center;
+}
+
+.next-prayer svg {
+  flex-shrink: 0;
+}
+
+/* ── Attendees Section ── */
+.attendees-section {
+  padding: 2rem 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.attendees-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.attendee-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 0.85rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: 0 2px 8px var(--shadow);
+  opacity: 0;
+  transform: translateY(12px);
+  animation: fadeInUp 0.4s ease forwards;
+  border-right: 3px solid var(--accent);
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.attendee-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.attendee-info {
+  flex: 1;
+}
+
+.attendee-name {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.attendee-time {
+  font-size: 0.82rem;
+  color: #8a7f72;
+  margin-top: 0.1rem;
+}
+
+.empty-state {
+  text-align: center;
+  color: #a89f93;
+  font-size: 1rem;
+  padding: 2rem;
+}
+
+/* ── Footer ── */
+.footer {
+  text-align: center;
+  padding: 2rem 1rem 3rem;
+  font-size: 0.85rem;
+  color: #a89f93;
+}
+
+.footer a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* ── Responsive ── */
+@media (max-width: 400px) {
+  .counter-wrapper {
+    width: 220px;
+    height: 220px;
+  }
+  .counter-number {
+    font-size: 5rem;
+  }
+  .cta-button {
+    font-size: 1.2rem;
+    padding: 0.85rem 2rem;
+  }
+}
+
+@media (min-width: 600px) {
+  .header h1 {
+    font-size: 2.2rem;
+  }
+  .counter-wrapper {
+    width: 320px;
+    height: 320px;
+  }
+  .counter-number {
+    font-size: 8rem;
+  }
+}
